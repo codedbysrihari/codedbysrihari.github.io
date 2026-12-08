@@ -2,7 +2,7 @@ import { useState } from 'react';
 import briefs from '../briefs.json';
 
 const builds = [
-  { title: 'Adaptive Memory Transformer', kind: 'Transformer architecture', art: 'memory', href: 'labs/adaptive-memory.html', link: 'Run experiment',
+  { title: 'Adaptive Page Retrieval for Attention', repository: 'https://github.com/codedbysrihari/adaptive-page-retrieval', kind: 'Transformer architecture', art: 'memory', href: 'labs/adaptive-memory.html', link: 'Run experiment',
     description: 'A trained attention router decides which memory pages to open. Query it, change its budget, and compare the digits it recalls with a dense reader.' },
   { title: 'Burgers Wave Operator', kind: 'Scientific machine learning', art: 'waves', href: 'labs/wave-operator.html', link: 'Run forecast',
     description: 'A Fourier neural operator forecasts how waves steepen and spread. Test its predictions against a numerical solver on familiar and unfamiliar frequencies.' },
@@ -46,13 +46,15 @@ export default function Projects() {
     </div>
     <ul className="shelf-list" key={showConcepts} id="project-list" aria-label={showConcepts ? 'Paper-stage concepts' : 'Built projects'}>
       {items.map(project => {
-        const Item = project.href ? 'a' : 'div';
+        const rowHref = project.repository ? undefined : project.href;
+        const Item = rowHref ? 'a' : 'div';
         const external = project.href?.startsWith('https:');
-        return <li key={project.title}><Item className="shelf-row" href={project.href}
+        return <li key={project.title}><Item className="shelf-row" href={rowHref}
           target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
           <ProjectObject art={project.art}/>
-          <div className="shelf-copy"><p className="shelf-kind">{project.kind}</p><h3>{project.title}</h3><p>{project.description}</p></div>
-          {project.link && <span className="row-link">{project.link}</span>}
+          <div className="shelf-copy"><p className="shelf-kind">{project.kind}</p><h3>{project.repository ? <a href={project.repository}>{project.title}</a> : project.title}</h3><p>{project.description}</p></div>
+          {project.repository ? <div className="row-link"><a href={project.repository}>GitHub</a> · <a href={project.href}>{project.link}</a></div>
+            : project.link && <span className="row-link">{project.link}</span>}
         </Item></li>;
       })}
     </ul>

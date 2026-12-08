@@ -6,7 +6,7 @@ import '../../assets/style.css';
 import './lab.css';
 
 const projects = {
-  recall: { title: 'Adaptive Memory Transformer', field: 'Transformer architecture', file: 'recall', Component: RecallLab,
+  recall: { title: 'Adaptive Page Retrieval for Attention', repository: 'https://github.com/codedbysrihari/adaptive-page-retrieval', field: 'Transformer architecture', file: 'recall', Component: RecallLab,
     intro: 'A transformer reader with a learned page index. Give it a key and it decides how much memory to open before predicting the stored value.' },
   waves: { title: 'Burgers Wave Operator', field: 'Scientific machine learning', file: 'waves', Component: WaveLab,
     intro: 'A neural network learns how a wave changes shape. Run its forecast beside a numerical solver, then try frequencies it never saw during training.' }
@@ -35,7 +35,8 @@ function ProjectLab({ project }) {
     <header className="lab-nav"><a href="../index.html" className="monogram" aria-label="Srihari K, home">sk.</a>
       <a href="../index.html#projects">Project shelf</a><a href={'./train_'+file+'.py'} download>Training source</a></header>
     <main className="lab-main">
-      <header className="lab-heading"><p className="lab-field">{field}</p><h1>{title}</h1><p>{project.intro}</p></header>
+      <header className="lab-heading"><p className="lab-field">{field}</p><h1>{title}</h1><p>{project.intro}</p>
+        {project.repository && <p><a className="text-link" href={project.repository}>Source code and benchmark results on GitHub</a></p>}</header>
       <div id="experiment">{model ? <Component model={model}/> : error ?
         <div role="alert"><p>The model weights could not be loaded.</p><button className="lab-button" onClick={()=>setAttempt(n=>n+1)}>Retry loading</button></div> :
         <p role="status">Loading trained weights…</p>}</div>
